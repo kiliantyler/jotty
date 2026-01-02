@@ -13,7 +13,9 @@ const nextConfig = {
   output: 'standalone',
   experimental: {
     serverComponentsExternalPackages: [],
-    webpackBuildWorker: true
+    webpackBuildWorker: true,
+    parallelServerCompiles: true,
+    parallelServerBuildTraces: true
   },
   swcMinify: true,
   images: {
