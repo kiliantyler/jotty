@@ -17,7 +17,18 @@ RUN --mount=type=cache,target=/root/.yarn \
 FROM base AS builder
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
-COPY . .
+
+# Copy config files first (least likely to change frequently)
+COPY next.config.js postcss.config.js tailwind.config.js tsconfig.json i18n.ts middleware.ts ./
+COPY package.json ./
+
+# Copy static assets (changes less frequently than source code)
+COPY public ./public
+COPY config ./config
+COPY howto ./howto
+
+# Copy application source code last (most likely to change)
+COPY app ./app
 
 ENV NEXT_TELEMETRY_DISABLED=1
 
