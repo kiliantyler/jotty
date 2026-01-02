@@ -5,7 +5,9 @@ RUN apk add --no-cache libc6-compat
 WORKDIR /app
 
 COPY package.json yarn.lock* package-lock.json* pnpm-lock.yaml* ./
-RUN \
+RUN --mount=type=cache,target=/root/.yarn \
+    --mount=type=cache,target=/root/.npm \
+    --mount=type=cache,target=/root/.pnpm-store \
   if [ -f yarn.lock ]; then yarn --frozen-lockfile; \
   elif [ -f package-lock.json ]; then npm ci; \
   elif [ -f pnpm-lock.yaml ]; then corepack enable pnpm && pnpm i --frozen-lockfile; \
@@ -19,7 +21,8 @@ COPY . .
 
 ENV NEXT_TELEMETRY_DISABLED=1
 
-RUN yarn build
+RUN --mount=type=cache,target=/app/.next/cache \
+  yarn build
 
 FROM base AS runner
 WORKDIR /app
