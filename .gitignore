@@ -40,7 +40,6 @@ next-env.d.ts
 /prisma/migrations/
 
 # docker
-.dockerignore 
 /data
 /cache
 /data_bak
