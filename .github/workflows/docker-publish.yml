@@ -60,7 +60,9 @@ jobs:
           push: ${{ github.event_name != 'pull_request' }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
-          cache-from: type=gha,scope=${{ github.ref_name }}${{ matrix.suffix }}
+          cache-from: |
+            type=gha,scope=${{ github.ref_name }}${{ matrix.suffix }}
+            type=gha,scope=main${{ matrix.suffix }}
           cache-to: type=gha,mode=max,scope=${{ github.ref_name }}${{ matrix.suffix }}
 
   manifest:
